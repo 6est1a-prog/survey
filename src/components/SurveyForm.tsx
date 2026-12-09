@@ -124,25 +124,25 @@ export default function SurveyForm() {
   return (
     <div className="max-w-4xl mx-auto">
       {/* Заголовок */}
-      <div className="text-center mb-8">
+      <div className="text-center mb-6 sm:mb-8">
         <img 
           src="https://melfon.ru/images/melfon.svg" 
           alt="Мелфон" 
-          className="h-16 w-auto mx-auto mb-6"
+          className="h-12 sm:h-16 w-auto mx-auto mb-4 sm:mb-6"
         />
-        <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-700 to-indigo-800 bg-clip-text text-transparent mb-3">
+        <h1 className="text-2xl sm:text-4xl font-bold bg-gradient-to-r from-blue-700 to-indigo-800 bg-clip-text text-transparent mb-2 sm:mb-3 px-2">
           «Мелфон». 2026 год глазами команды
         </h1>
-        <p className="text-gray-600 text-lg">Подводим итоги. Осмысливаем опыт. Вместе формируем будущее.</p>
+        <p className="text-gray-600 text-base sm:text-lg px-4">Подводим итоги. Осмысливаем опыт. Вместе формируем будущее.</p>
       </div>
 
       {/* Прогресс */}
-      <div className="bg-white rounded-2xl shadow-md p-4 mb-6">
+      <div className="bg-white rounded-2xl shadow-md p-3 sm:p-4 mb-4 sm:mb-6">
         <div className="flex justify-between items-center mb-2">
-          <span className="text-sm font-medium text-gray-600">Прогресс заполнения</span>
-          <span className="text-sm font-bold text-blue-600">{getProgress()}%</span>
+          <span className="text-xs sm:text-sm font-medium text-gray-600">Прогресс заполнения</span>
+          <span className="text-xs sm:text-sm font-bold text-blue-600">{getProgress()}%</span>
         </div>
-        <div className="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
+        <div className="w-full h-2.5 sm:h-3 bg-gray-100 rounded-full overflow-hidden">
           <div
             className="h-full bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full transition-all duration-500"
             style={{ width: `${getProgress()}%` }}
@@ -151,43 +151,67 @@ export default function SurveyForm() {
       </div>
 
       {/* Навигация по блокам */}
-      <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
+      <div className="flex gap-1.5 sm:gap-2 mb-4 sm:mb-6 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0">
         {[1, 2, 3, 4, 5].map(block => (
           <button
             key={block}
             onClick={() => setCurrentBlock(block)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all ${
+            className={`flex items-center gap-1 sm:gap-2 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all ${
               currentBlock === block
                 ? 'bg-blue-600 text-white shadow-md'
                 : 'bg-white text-gray-600 hover:bg-gray-50 shadow-sm'
             }`}
           >
-            <span>{blockIcons[block]}</span>
+            <span className="text-sm sm:text-base">{blockIcons[block]}</span>
             <span>Блок {block}</span>
           </button>
         ))}
       </div>
 
       {/* Контент блока */}
-      <div className="bg-white rounded-2xl shadow-xl p-8 mb-6">
-        <h2 className="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
-          <span className="text-3xl">{blockIcons[currentBlock]}</span>
-          Блок {currentBlock}. {blockTitles[currentBlock]}
+      <div className="bg-white rounded-2xl shadow-xl p-4 sm:p-6 md:p-8 mb-6">
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-4 sm:mb-6 flex items-center gap-2 sm:gap-3">
+          <span className="text-2xl sm:text-3xl">{blockIcons[currentBlock]}</span>
+          <span>Блок {currentBlock}. {blockTitles[currentBlock]}</span>
         </h2>
 
         {/* Шкальные вопросы */}
         {currentBlock <= 4 && (
-          <div className="space-y-8">
+          <div className="space-y-6 sm:space-y-8">
             {scaleQuestions
               .filter(q => q.block === currentBlock)
               .map((question, idx) => {
                 const questionNum = scaleQuestions.indexOf(question) + 1;
                 return (
-                  <div key={question.id} className="border-b border-gray-100 pb-6 last:border-0">
-                    <p className="text-gray-800 font-medium mb-4">
+                  <div key={question.id} className="border-b border-gray-100 pb-4 sm:pb-6 last:border-0">
+                    <p className="text-gray-800 font-medium mb-3 sm:mb-4 text-sm sm:text-base">
                       <span className="text-blue-600 font-bold">{questionNum}.</span> {question.text}
                     </p>
-                    <div className="flex items-center gap-4">
+                    {/* Мобильная версия */}
+                    <div className="flex flex-col sm:hidden gap-2">
+                      <div className="flex justify-between items-center px-2">
+                        <span className="text-xs text-gray-400">Совсем нет</span>
+                        <span className="text-xs text-gray-400">В полной мере</span>
+                      </div>
+                      <div className="flex gap-1.5 justify-center">
+                        {[1, 2, 3, 4, 5].map(value => (
+                          <button
+                            key={value}
+                            onClick={() => handleScaleChange(question.id, value)}
+                            className={`w-11 h-11 rounded-lg font-bold text-base transition-all transform hover:scale-110 active:scale-95 ${
+                              answers[question.id] === value
+                                ? 'bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-lg scale-110'
+                                : 'bg-gray-100 text-gray-600 hover:bg-blue-50 hover:text-blue-600'
+                            }`}
+                          >
+                            {value}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Десктоп версия */}
+                    <div className="hidden sm:flex items-center gap-4">
                       <span className="text-xs text-gray-400 w-20 text-right">Совсем нет</span>
                       <div className="flex gap-2 flex-1 justify-center">
                         {[1, 2, 3, 4, 5].map(value => (
@@ -214,12 +238,12 @@ export default function SurveyForm() {
 
         {/* Текстовые вопросы */}
         {currentBlock === 5 && (
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             {textQuestions.map((question, idx) => {
               const questionNum = 13 + idx;
               return (
                 <div key={question.id}>
-                  <p className="text-gray-800 font-medium mb-2">
+                  <p className="text-gray-800 font-medium mb-2 text-sm sm:text-base">
                     <span className="text-blue-600 font-bold">{questionNum}.</span> {question.text}
                   </p>
                   <textarea
@@ -227,7 +251,7 @@ export default function SurveyForm() {
                     onChange={(e) => handleTextChange(question.id, e.target.value)}
                     placeholder="Ваш ответ..."
                     rows={3}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all resize-none placeholder:text-gray-300"
+                    className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all resize-none placeholder:text-gray-300 text-sm sm:text-base"
                   />
                 </div>
               );
@@ -237,11 +261,11 @@ export default function SurveyForm() {
       </div>
 
       {/* Навигация и отправка */}
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center gap-2">
         <button
           onClick={() => setCurrentBlock(Math.max(1, currentBlock - 1))}
           disabled={currentBlock === 1}
-          className="px-6 py-3 bg-white text-gray-600 font-medium rounded-xl shadow-sm hover:bg-gray-50 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+          className="px-3 sm:px-6 py-2 sm:py-3 bg-white text-gray-600 text-sm sm:text-base font-medium rounded-xl shadow-sm hover:bg-gray-50 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
         >
           ← Назад
         </button>
@@ -249,7 +273,7 @@ export default function SurveyForm() {
         {currentBlock < 5 ? (
           <button
             onClick={() => setCurrentBlock(currentBlock + 1)}
-            className="px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-700 text-white font-semibold rounded-xl hover:shadow-lg transition-all"
+            className="px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-blue-600 to-indigo-700 text-white text-sm sm:text-base font-semibold rounded-xl hover:shadow-lg transition-all"
           >
             Далее →
           </button>
@@ -257,9 +281,9 @@ export default function SurveyForm() {
           <button
             onClick={handleSubmit}
             disabled={!allAnswered()}
-            className="px-8 py-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold rounded-xl hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 sm:px-8 py-2 sm:py-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white text-sm sm:text-base font-semibold rounded-xl hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            ✓ Отправить ответы
+            ✓ Отправить
           </button>
         )}
       </div>

@@ -204,37 +204,38 @@ export default function AdminPanel({ onBack }: Props) {
 
   return (
     <div className="max-w-6xl mx-auto">
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
-          <h1 className="text-3xl font-bold text-gray-800">Результаты анкетирования</h1>
-          <p className="text-gray-500 mt-1">Всего ответов: <span className="font-bold text-blue-600">{responses.length}</span></p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-800">Результаты анкетирования</h1>
+          <p className="text-gray-500 mt-1 text-sm sm:text-base">Всего ответов: <span className="font-bold text-blue-600">{responses.length}</span></p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button
             onClick={exportToExcel}
-            className="px-4 py-2 bg-green-600 text-white font-medium rounded-xl hover:bg-green-700 transition-all flex items-center gap-2"
+            className="px-3 sm:px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-xl hover:bg-green-700 transition-all flex items-center gap-2"
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
-            Экспорт в Excel
+            <span className="hidden sm:inline">Экспорт в Excel</span>
+            <span className="sm:hidden">Excel</span>
           </button>
           {responses.length > 0 && (
             <button
               onClick={deleteAllResponses}
-              className="px-4 py-2 bg-red-100 text-red-600 font-medium rounded-xl hover:bg-red-200 transition-all"
+              className="px-3 sm:px-4 py-2 bg-red-100 text-red-600 text-sm font-medium rounded-xl hover:bg-red-200 transition-all"
             >
-              Очистить всё
+              Очистить
             </button>
           )}
         </div>
       </div>
 
       {/* Табы */}
-      <div className="flex gap-2 mb-6">
+      <div className="flex gap-1.5 sm:gap-2 mb-4 sm:mb-6 overflow-x-auto pb-2">
         <button
           onClick={() => setActiveTab('overview')}
-          className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+          className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
             activeTab === 'overview' ? 'bg-blue-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'
           }`}
         >
@@ -242,7 +243,7 @@ export default function AdminPanel({ onBack }: Props) {
         </button>
         <button
           onClick={() => setActiveTab('responses')}
-          className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+          className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
             activeTab === 'responses' ? 'bg-blue-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'
           }`}
         >
@@ -250,7 +251,7 @@ export default function AdminPanel({ onBack }: Props) {
         </button>
         <button
           onClick={() => setActiveTab('export')}
-          className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+          className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
             activeTab === 'export' ? 'bg-blue-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'
           }`}
         >
@@ -270,20 +271,20 @@ export default function AdminPanel({ onBack }: Props) {
           {activeTab === 'overview' && (
             <div className="space-y-6">
               {/* Общие метрики */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-white rounded-2xl shadow-md p-6">
-                  <p className="text-sm text-gray-500 mb-1">Всего ответов</p>
-                  <p className="text-3xl font-bold text-blue-600">{responses.length}</p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+                <div className="bg-white rounded-2xl shadow-md p-4 sm:p-6">
+                  <p className="text-xs sm:text-sm text-gray-500 mb-1">Всего ответов</p>
+                  <p className="text-2xl sm:text-3xl font-bold text-blue-600">{responses.length}</p>
                 </div>
-                <div className="bg-white rounded-2xl shadow-md p-6">
-                  <p className="text-sm text-gray-500 mb-1">Средний балл (все вопросы)</p>
-                  <p className="text-3xl font-bold text-indigo-600">
+                <div className="bg-white rounded-2xl shadow-md p-4 sm:p-6">
+                  <p className="text-xs sm:text-sm text-gray-500 mb-1">Средний балл (все вопросы)</p>
+                  <p className="text-2xl sm:text-3xl font-bold text-indigo-600">
                     {(Object.keys(scaleQuestionLabels).reduce((sum, key) => sum + getScaleAverage(key), 0) / Object.keys(scaleQuestionLabels).length).toFixed(2)}
                   </p>
                 </div>
-                <div className="bg-white rounded-2xl shadow-md p-6">
-                  <p className="text-sm text-gray-500 mb-1">Последний ответ</p>
-                  <p className="text-lg font-bold text-gray-700">
+                <div className="bg-white rounded-2xl shadow-md p-4 sm:p-6">
+                  <p className="text-xs sm:text-sm text-gray-500 mb-1">Последний ответ</p>
+                  <p className="text-base sm:text-lg font-bold text-gray-700">
                     {new Date(responses[responses.length - 1]?.timestamp || '').toLocaleDateString('ru-RU')}
                   </p>
                 </div>
@@ -405,34 +406,34 @@ export default function AdminPanel({ onBack }: Props) {
                   </div>
                 </div>
               ) : (
-                <div className="bg-white rounded-2xl shadow-md overflow-hidden">
-                  <table className="w-full">
+                <div className="bg-white rounded-2xl shadow-md overflow-x-auto">
+                  <table className="w-full min-w-[500px]">
                     <thead className="bg-gray-50">
                       <tr>
-                        <th className="px-4 py-3 text-left text-sm font-medium text-gray-600">№</th>
-                        <th className="px-4 py-3 text-left text-sm font-medium text-gray-600">Дата</th>
-                        <th className="px-4 py-3 text-left text-sm font-medium text-gray-600">Средний балл</th>
-                        <th className="px-4 py-3 text-left text-sm font-medium text-gray-600">Действия</th>
+                        <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-xs sm:text-sm font-medium text-gray-600">№</th>
+                        <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-xs sm:text-sm font-medium text-gray-600">Дата</th>
+                        <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-xs sm:text-sm font-medium text-gray-600">Средний балл</th>
+                        <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-xs sm:text-sm font-medium text-gray-600">Действия</th>
                       </tr>
                     </thead>
                     <tbody>
                       {responses.map((response, idx) => {
-                        const avg = Object.keys(scaleQuestionLabels).reduce((sum, key) => sum + (response[key] as number || 0), 0) / Object.keys(scaleQuestionLabels).length;
+                        const avg = Object.keys(scaleQuestionLabels).reduce((sum, key) => sum + (Number(response[key]) || 0), 0) / Object.keys(scaleQuestionLabels).length;
                         return (
                           <tr key={response.id} className="border-t border-gray-100 hover:bg-gray-50">
-                            <td className="px-4 py-3 text-sm text-gray-600">{idx + 1}</td>
-                            <td className="px-4 py-3 text-sm text-gray-600">
+                            <td className="px-3 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm text-gray-600">{idx + 1}</td>
+                            <td className="px-3 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm text-gray-600">
                               {new Date(response.timestamp).toLocaleString('ru-RU')}
                             </td>
-                            <td className="px-4 py-3">
-                              <span className={`px-2 py-1 rounded-lg text-sm font-bold ${getColorForValue(avg)}`}>
+                            <td className="px-3 sm:px-4 py-2 sm:py-3">
+                              <span className={`px-2 py-1 rounded-lg text-xs sm:text-sm font-bold ${getColorForValue(avg)}`}>
                                 {avg.toFixed(2)}
                               </span>
                             </td>
-                            <td className="px-4 py-3">
+                            <td className="px-3 sm:px-4 py-2 sm:py-3">
                               <button
                                 onClick={() => setSelectedResponse(response)}
-                                className="px-3 py-1 bg-blue-100 text-blue-600 rounded-lg text-sm hover:bg-blue-200"
+                                className="px-2 sm:px-3 py-1 bg-blue-100 text-blue-600 rounded-lg text-xs sm:text-sm hover:bg-blue-200"
                               >
                                 Подробнее
                               </button>
