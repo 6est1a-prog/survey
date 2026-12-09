@@ -95,6 +95,11 @@ export default function SurveyForm() {
     return (
       <div className="max-w-2xl mx-auto text-center py-20">
         <div className="bg-white rounded-3xl shadow-xl p-12">
+          <img 
+            src="https://melfon.ru/images/melfon.svg" 
+            alt="Мелфон" 
+            className="h-12 w-auto mx-auto mb-6"
+          />
           <div className="text-6xl mb-6">🎉</div>
           <h2 className="text-3xl font-bold text-gray-800 mb-4">Спасибо за ваши ответы!</h2>
           <p className="text-gray-600 text-lg mb-8">
@@ -120,6 +125,11 @@ export default function SurveyForm() {
     <div className="max-w-4xl mx-auto">
       {/* Заголовок */}
       <div className="text-center mb-8">
+        <img 
+          src="https://melfon.ru/images/melfon.svg" 
+          alt="Мелфон" 
+          className="h-16 w-auto mx-auto mb-6"
+        />
         <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-700 to-indigo-800 bg-clip-text text-transparent mb-3">
           «Мелфон». 2026 год глазами команды
         </h1>
